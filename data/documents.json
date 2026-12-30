@@ -1,0 +1,14 @@
+[
+  {"query": "shortest path in a graph", "relevant": [1, 2, 3]},
+  {"query": "negative edge weights", "relevant": [2, 1]},
+  {"query": "sorting an array", "relevant": [6, 7]},
+  {"query": "operating system memory pages", "relevant": [10]},
+  {"query": "process waiting for resources", "relevant": [12, 11]},
+  {"query": "reliable network delivery", "relevant": [13]},
+  {"query": "speed up database queries", "relevant": [14]},
+  {"query": "image segmentation neural network", "relevant": [16]},
+  {"query": "fast access to recently used data", "relevant": [17]},
+  {"query": "how to encrypt data", "relevant": [18]},
+  {"query": "حل زیرمسئله‌های تکراری", "relevant": [19]},
+  {"query": "جستجو در آرایه مرتب", "relevant": [20]}
+]
