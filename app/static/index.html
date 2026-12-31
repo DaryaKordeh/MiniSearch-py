@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MiniSearch</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f3f6f8;
+        --card: #fff;
+        --ink: #14233b;
+        --muted: #5b6b82;
+        --line: #d5dee7;
+        --t0: #1f7a8c;
+        --t1: #8a4fff;
+        --t2: #c2571a;
+        --t3: #2e7d32;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #0f1826;
+          --card: #172336;
+          --ink: #e8eef6;
+          --muted: #9fb0c6;
+          --line: #2b3b54;
+          --t0: #4fc3d9;
+          --t1: #b291ff;
+          --t2: #ff9b62;
+          --t3: #7bd389;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 Georgia,
+          Tahoma,
+          serif;
+      }
+      main {
+        max-width: 42rem;
+        margin: auto;
+        padding: 2.5rem 1rem;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+      }
+      p {
+        color: var(--muted);
+      }
+      form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        padding: 0.6rem 0.8rem;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--card);
+        color: var(--ink);
+      }
+      input {
+        flex: 1 1 14rem;
+      }
+      button {
+        background: var(--ink);
+        color: var(--bg);
+        cursor: pointer;
+      }
+      ol {
+        padding: 0;
+        list-style: none;
+      }
+      li {
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+        padding: 1rem;
+      }
+      h2 {
+        font-size: 1.1rem;
+        margin: 0;
+      }
+      .bar {
+        display: flex;
+        height: 8px;
+        margin: 0.5rem 0;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>MiniSearch</h1>
+      <p>
+        Search in English or Persian. Each colored segment shows how much one
+        word added to the score.
+      </p>
+      <form id="form">
+        <input
+          id="query"
+          dir="auto"
+          required
+          maxlength="200"
+          aria-label="Search query"
+          placeholder="shortest path algorithm"
+        />
+        <select id="method" aria-label="Ranking method">
+          <option value="bm25">BM25</option>
+          <option value="tfidf">TF-IDF</option>
+        </select>
+        <button>Search</button>
+      </form>
+      <p id="status" role="status"></p>
+      <ol id="results"></ol>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      function el(tag, text, attrs = {}) {
+        const node = document.createElement(tag);
+        node.textContent = text; // textContent prevents HTML injection
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+        return node;
+      }
+
+      $("form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const params = new URLSearchParams({
+          q: $("query").value,
+          method: $("method").value,
+        });
+        $("results").replaceChildren();
+        try {
+          const response = await fetch(`/api/search?${params}`);
+          if (!response.ok) throw new Error(response.status);
+          const { results } = await response.json();
+          $("status").textContent = results.length
+            ? `${results.length} results`
+            : "No matches. Try different words.";
+          const best = results[0]?.score || 1;
+          results.forEach(showResult(best));
+        } catch {
+          $("status").textContent =
+            "Search failed. Check that the server is running.";
+        }
+      });
+
+      const showResult =
+        (best) =>
+        ({ document: doc, score, term_scores }) => {
+          const item = el("li", "");
+          const bar = el("div", "", { class: "bar" });
+          const legend = el("div", "", { class: "legend" });
+          Object.entries(term_scores).forEach(([term, value], i) => {
+            const color = `var(--t${i % 4})`;
+            bar.append(
+              el("span", "", {
+                style: `width:${(value / best) * 100}%;background:${color}`,
+              }),
+            );
+            legend.append(
+              el("span", `${term} ${value.toFixed(2)}`, {
+                style: `color:${color}`,
+              }),
+            );
+          });
+          item.append(
+            el("h2", `${doc.title} (${score.toFixed(2)})`, { dir: "auto" }),
+            el("p", doc.text, { dir: "auto" }),
+            bar,
+            legend,
+          );
+          $("results").append(item);
+        };
+    </script>
+  </body>
+</html>
