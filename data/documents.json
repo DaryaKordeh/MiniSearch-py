@@ -1,0 +1,23 @@
+[
+  {"id": 1, "title": "Dijkstra's algorithm", "text": "Finds the shortest path from one source in a graph with non-negative edge weights using a priority queue."},
+  {"id": 2, "title": "Bellman-Ford algorithm", "text": "Computes shortest paths even with negative edge weights and detects negative cycles in a graph."},
+  {"id": 3, "title": "Breadth-first search", "text": "Explores a graph level by level with a queue and finds the shortest path in unweighted graphs."},
+  {"id": 4, "title": "Depth-first search", "text": "Traverses a graph using a stack or recursion, useful for cycle detection and topological ordering."},
+  {"id": 5, "title": "Dynamic programming", "text": "Solves a problem by combining solutions of overlapping subproblems and storing them in a table."},
+  {"id": 6, "title": "Quicksort", "text": "A divide and conquer sorting algorithm that partitions an array around a pivot."},
+  {"id": 7, "title": "Merge sort", "text": "A stable sorting algorithm that splits an array, sorts each half and merges them in n log n time."},
+  {"id": 8, "title": "Hash table", "text": "Stores key value pairs and offers average constant time lookup using a hash function."},
+  {"id": 9, "title": "Binary search tree", "text": "Keeps keys in order so search, insertion and deletion follow one branch of the tree."},
+  {"id": 10, "title": "Virtual memory", "text": "The operating system maps virtual addresses to physical memory using pages and a page table."},
+  {"id": 11, "title": "CPU scheduling", "text": "The operating system chooses which process runs next, for example with round robin or priorities."},
+  {"id": 12, "title": "Deadlock", "text": "Processes wait forever for resources held by each other; prevention breaks one necessary condition."},
+  {"id": 13, "title": "TCP protocol", "text": "Provides reliable ordered delivery over a network using acknowledgements and retransmission."},
+  {"id": 14, "title": "Database indexing", "text": "A B-tree index speeds up database queries at the cost of extra storage and slower writes."},
+  {"id": 15, "title": "Gradient descent", "text": "An optimization method that updates model parameters in the direction that reduces the loss."},
+  {"id": 16, "title": "Convolutional neural networks", "text": "Neural networks that learn image features with convolution filters, used for classification and segmentation."},
+  {"id": 17, "title": "Cache memory", "text": "A small fast memory near the processor that keeps recently used data to reduce access time."},
+  {"id": 18, "title": "Public key cryptography", "text": "Uses a public key to encrypt and a private key to decrypt, as in the RSA system."},
+  {"id": 19, "title": "برنامه‌نویسی پویا", "text": "روشی برای حل مسئله با ذخیره کردن پاسخ زیرمسئله‌های تکراری."},
+  {"id": 20, "title": "جستجوی دودویی", "text": "الگوریتمی که در آرایه مرتب، بازه جستجو را در هر مرحله نصف می‌کند."},
+  {"id": 21, "title": "شبکه عصبی", "text": "مدلی در یادگیری ماشین که از لایه‌هایی از نورون‌ها تشکیل می‌شود."}
+]
